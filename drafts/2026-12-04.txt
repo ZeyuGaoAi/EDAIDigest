@@ -1,3 +1,7 @@
+AI for Early Cancer Digest | 2026-12-04
+
+
+
 Early detection briefing   /   2026-12-04
 
 AI for Early Cancer Digest
@@ -9,6 +13,10 @@ This digest is based on an automated search supported by the ESAC Early Detectio
 🔬 Papers
 
 Published in the past 7 days
+
+Deep learning for kidney cancer screening using non-contrast computed tomography
+
+↳ Nature Health  ·  DOI:10.1038/s44360-026-00223-w  ·  HTML
 
 Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI): a randomised controlled trial.
 
