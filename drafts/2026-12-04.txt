@@ -1,0 +1,75 @@
+Early detection briefing   /   2026-12-04
+
+AI for Early Cancer Digest
+
+Papers, funding calls and research jobs for the early detection & AI community, extracted from academic and research sources, with no sponsored or promotional content.
+
+This digest is based on an automated search supported by the ESAC Early Detection Working Group.
+
+🔬 Papers
+
+Published in the past 7 days
+
+Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI): a randomised controlled trial.
+
+↳ Lancet (London, England)  ·  DOI:10.1016/S0140-6736(26)01728-9  ·  HTML
+
+Multimodal artificial intelligence for detection of high-grade dysplasia or pancreatic cancer in prediagnostic imaging of high-risk individuals.
+
+↳ Pancreatology : official journal of the International Association of Pancreatology (IAP) ... [et al.]  ·  DOI:10.1016/j.pan.2026.11.010  ·  HTML
+
+A versatile foundation model for AI-enabled mammogram interpretation.
+
+↳ Nature biomedical engineering  ·  DOI:10.1038/s41551-026-01799-0  ·  HTML
+
+Current Status of AI-Assisted Pap Screening in China.
+
+↳ Acta cytologica  ·  DOI:10.1159/acy/abjag022  ·  HTML
+
+Clinical Performance of Mobile Applications for Detecting Skin Cancer : A Cross-Sectional Study.
+
+↳ Annals of internal medicine  ·  DOI:10.7326/ANNALS-25-05128  ·  HTML
+
+💡 Funding
+
+Opportunities from the past 30 days
+
+Early Detection and Diagnosis Programme Award
+
+↳ Cancer Research UK  ·  Outline deadline 11 March 2027  ·  View opportunity
+
+UKRI translation: MRC proof of concept: stage one
+
+↳ UKRI Opportunities  ·  Closes 17 March 2027  ·  View opportunity
+
+UKRI Translation: MRC Impact Acceleration Awards
+
+↳ UKRI Opportunities  ·  Closes 10 March 2027  ·  View opportunity
+
+💼 Jobs
+
+Roles from the past 30 days
+
+Postdoctoral Research Associate in Epidemiology
+
+↳ Queen Mary University of London  ·  Closes 31 December 2026  ·  View role
+
+Postdoc 'AI for Thoracic Imaging and Precision Medicine in Radiology'
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  Radboudumc; closes 23 December 2026  ·  View role
+
+PhD position: Safe deployment of semi-autonomous AI in radiology
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  UMC Groningen; closes 6 January 2027  ·  View role
+
+PhD position on MRI based body electrical conductivity imaging
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  UMC Utrecht; closes 10 January 2027  ·  View role
+
+PhD candidate 'Development of ultrasonic diffusion weighted MRI'
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  Radboudumc; closes 9 December 2026  ·  View role
+
+Reply this email for any feedback!
+
+Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints, Crossref - CVPR Proceedings, Crossref - MICCAI Proceedings, Crossref - MIDL Proceedings, Crossref - ML4H Proceedings, Crossref - NeurIPS Proceedings, Crossref - ICLR Proceedings, Crossref - ISBI Proceedings | Funding: Cancer Research UK News, UKRI Opportunities, EU Funding & Tenders - Open Cancer and Screening Calls, KWF Dutch Cancer Society - Open Funding Calls, NIH Cancer Funding Opportunities (Grants.gov), ACED Manchester Funding Opportunities, Cambridge ACED Funding Opportunities, Cancer Research UK | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, AcademicTransfer - Netherlands Cancer Research Jobs, DKFZ - German Cancer Research Center Jobs, Manual Jobs Watchlist, Queen Mary University of London
