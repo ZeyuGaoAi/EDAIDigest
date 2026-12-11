@@ -1,0 +1,73 @@
+AI for Early Cancer Digest | 2026-12-11
+
+Early detection briefing   /   2026-12-11
+
+AI for Early Cancer Digest
+
+Papers, funding calls and research jobs for the early detection & AI community, extracted from academic and research sources, with no sponsored or promotional content.
+
+This digest is based on an automated search supported by the ESAC Early Detection Working Group.
+
+🔬 Papers
+
+Published in the past 7 days
+
+Artificial intelligence across the skin cancer screening pathway: an umbrella review
+
+↳ npj Digital Medicine  ·  DOI:10.1038/s41746-026-03498-1  ·  https://www.nature.com/articles/s41746-026-03498-1
+
+LC-SHIELD: A Prospective Study on Artificial-Intelligence-Guided Lung Cancer Screening for Asian High-Risk Never-Smokers.
+
+↳ Journal of clinical oncology : official journal of the American Society of Clinical Oncology  ·  DOI:10.1200/JCO-26-02559  ·  https://pubmed.ncbi.nlm.nih.gov/43148127/
+
+Diagnostic accuracy of computer-aided detection-assisted reading versus clinician reading for polyp detection in colon capsule endoscopy (CESCAIL): a multicentre, paired, non-inferiority diagnostic accuracy study.
+
+↳ The Lancet. Digital health  ·  DOI:10.1016/j.landig.2026.101091  ·  https://pubmed.ncbi.nlm.nih.gov/43167147/
+
+Clinical Utility of AI Assistance in Screening Esophagogastroduodenoscopy.
+
+↳ Journal of gastroenterology and hepatology  ·  DOI:10.1111/jgh.70911  ·  https://pubmed.ncbi.nlm.nih.gov/43161965/
+
+Evaluation of manual and artificial intelligence-based p16/Ki-67 dual-stain testing for triage of HPV-positive women compared with cytology: A prospective cohort study.
+
+↳ PLoS medicine  ·  DOI:10.1371/journal.pmed.1005309  ·  https://pubmed.ncbi.nlm.nih.gov/43153479/
+
+💡 Funding
+
+Opportunities from the past 30 days
+
+Early Detection and Diagnosis Programme Award
+
+↳ Cancer Research UK  ·  Outline deadline 11 March 2027  ·  https://www.cancerresearchuk.org/for-researchers/apply-for-and-manage-your-funding/our-funding-schemes/early-detection-diagnosis-programme-award
+
+UKRI translation: MRC proof of concept: stage one
+
+↳ UKRI Opportunities  ·  Closes 17 March 2027  ·  https://www.ukri.org/opportunity/mrc-proof-of-concept-stage-one/
+
+UKRI Translation: MRC Impact Acceleration Awards
+
+↳ UKRI Opportunities  ·  Closes 10 March 2027  ·  https://www.ukri.org/opportunity/ukri-translation-mrc-impact-acceleration-awards/
+
+💼 Jobs
+
+Roles from the past 30 days
+
+Postdoctoral Research Associate in Epidemiology
+
+↳ Queen Mary University of London  ·  Closes 31 December 2026  ·  https://qmul-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/3/opp/11829-Postdoctoral-Research-Associate-in-Epidemiology/en-GB
+
+Postdoc 'AI for Thoracic Imaging and Precision Medicine in Radiology'
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  Radboudumc; closes 23 December 2026  ·  https://www.academictransfer.com/en/jobs/365999/postdoc-ai-for-thoracic-imaging-and-precision-medicine-in-radiology/
+
+PhD position: Safe deployment of semi-autonomous AI in radiology
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  UMC Groningen; closes 6 January 2027  ·  https://www.academictransfer.com/en/jobs/365856/phd-position-safe-deployment-of-semi-autonomous-ai-in-radiology/
+
+PhD position on MRI based body electrical conductivity imaging
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  UMC Utrecht; closes 10 January 2027  ·  https://www.academictransfer.com/en/jobs/365794/phd-position-on-mri-based-body-electrical-conductivity-imaging/
+
+Reply this email for any feedback!
+
+Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, Nature Portfolio - Publisher Journals, medRxiv - Oncology AI Preprints, Crossref - CVPR Proceedings, Crossref - MICCAI Proceedings, Crossref - MIDL Proceedings, Crossref - ML4H Proceedings, Crossref - NeurIPS Proceedings, Crossref - ICLR Proceedings, Crossref - ISBI Proceedings | Funding: Cancer Research UK News, UKRI Opportunities, EU Funding & Tenders - Open Cancer and Screening Calls, KWF Dutch Cancer Society - Open Funding Calls, NIH Cancer Funding Opportunities (Grants.gov), ACED Manchester Funding Opportunities, Cambridge ACED Funding Opportunities, Cancer Research UK | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, AcademicTransfer - Netherlands Cancer Research Jobs, DKFZ - German Cancer Research Center Jobs, Manual Jobs Watchlist, Queen Mary University of London
