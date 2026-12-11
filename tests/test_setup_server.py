@@ -18,7 +18,8 @@ class SetupSettingsTests(unittest.TestCase):
             {"date": "2026-12-04", "title": "Earlier issue", "html": "<p>Earlier body</p>"},
         ]
         archive = _build_archive_page(drafts, [], [], "now", load_settings(None), [])
-        self.assertIn('<details class="panel info-panel digest-archive" open>', archive)
+        self.assertIn('href="#digest-archive">Digest Archive</a>', archive)
+        self.assertIn('<details id="digest-archive" class="panel info-panel digest-archive" open>', archive)
         self.assertIn('<summary><h2>Digest Archive</h2></summary>', archive)
         cards = archive.split('<article class="draft-entry">')[1:]
         self.assertEqual(len(cards), 2)

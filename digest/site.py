@@ -667,6 +667,7 @@ def _shared_styles() -> str:
       display: inline;
       margin: 0;
     }
+    #digest-archive { scroll-margin-top: 16px; }
     .eyebrow {
       display: inline-block;
       margin-bottom: 12px;
@@ -945,8 +946,16 @@ def _nav(active: str) -> str:
     """
 
 
-_ARCHIVE_COPY_SCRIPT = """
+_ARCHIVE_SCRIPT = """
   <script>
+    const archive = document.querySelector('#digest-archive');
+    document.querySelector('a[href="#digest-archive"]').addEventListener('click', () => {
+      archive.open = true;
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#digest-archive') archive.open = true;
+    });
+
     function digestPlainText(body) {
       const preview = body.cloneNode(true);
       preview.className = 'copy-text-preview';
@@ -1111,6 +1120,7 @@ def _build_archive_page(
       <span class="eyebrow">Cambridge-initiated digest</span>
       <h1>Daily Digest Archive</h1>
       <p class="muted">A lightweight backup of generated AI for early cancer digest drafts. The most recent issue opens by default.</p>
+      <a class="hero-link primary" href="#digest-archive">Digest Archive</a>
       {operator_controls}
       <p class="muted">Last generated: {generated_at}</p>
     </section>
@@ -1145,14 +1155,14 @@ def _build_archive_page(
       {job_source_html}
     </details>
 
-    <details class="panel info-panel digest-archive" open>
+    <details id="digest-archive" class="panel info-panel digest-archive" open>
       <summary><h2>Digest Archive</h2></summary>
       <p class="muted">Newest draft first. Use Copy for any issue, or expand it to select the text manually.</p>
       <p id="archive-copy-status" class="copy-status" role="status"></p>
       <div class="draft-list">{drafts_html}</div>
     </details>
   </div>
-{_ARCHIVE_COPY_SCRIPT}
+{_ARCHIVE_SCRIPT}
 </body>
 </html>
 """
