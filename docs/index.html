@@ -114,6 +114,7 @@
       gap: 14px;
       margin-top: 12px;
     }
+    .draft-entry { position: relative; min-width: 0; }
     .draft-card {
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -130,6 +131,34 @@
       font-weight: 700;
     }
     .draft-card summary::-webkit-details-marker { display: none; }
+    .draft-entry > .draft-card > summary {
+      min-height: 52px;
+      padding-inline-end: 108px;
+      overflow-wrap: anywhere;
+    }
+    .draft-entry > .draft-card > summary span:first-child { white-space: nowrap; }
+    .copy-issue {
+      position: absolute;
+      inset-block-start: 4px;
+      inset-inline-end: 10px;
+      width: 88px;
+      min-height: 44px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--accent);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .copy-issue:hover { background: var(--accent-soft); }
+    .copy-issue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .copy-text-preview { position: fixed; left: -10000px; width: 680px; opacity: 0; pointer-events: none; }
+    @media (max-width: 600px) {
+      .draft-entry > .draft-card > summary { flex-direction: column; gap: 4px; }
+    }
     .draft-body {
       border-top: 1px solid var(--line);
       padding: 18px 16px 8px;
@@ -290,7 +319,7 @@
       <h1>Daily Digest Archive</h1>
       <p class="muted">A lightweight backup of generated AI for early cancer digest drafts. The most recent issue opens by default.</p>
 
-      <p class="muted">Last generated: 2026-12-11 11:46 UTC</p>
+      <p class="muted">Last generated: 2026-12-11 13:58 UTC</p>
     </section>
 
     <details class="panel info-panel">
@@ -474,16 +503,18 @@
             </div>
     </details>
 
-    <section class="panel">
-      <h2>Digest Archive</h2>
-      <p class="muted">Newest draft first. The most recent issue opens by default.</p>
+    <details class="panel info-panel digest-archive" open>
+      <summary><h2>Digest Archive</h2></summary>
+      <p class="muted">Newest draft first. Use Copy for any issue, or expand it to select the text manually.</p>
+      <p id="archive-copy-status" class="copy-status" role="status"></p>
       <div class="draft-list">
-        <details class="draft-card" open>
-          <summary>
-            <span>2026-12-11</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" open>
+            <summary>
+              <span>2026-12-11</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -565,14 +596,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-12-11" aria-label="Copy the 2026-12-11 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-12-04</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-12-04</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -664,14 +698,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-12-04" aria-label="Copy the 2026-12-04 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-11-27</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-11-27</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -753,14 +790,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-11-27" aria-label="Copy the 2026-11-27 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-11-20</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-11-20</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -827,14 +867,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-11-20" aria-label="Copy the 2026-11-20 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-11-13</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-11-13</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -901,14 +944,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-11-13" aria-label="Copy the 2026-11-13 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-11-06</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-11-06</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -975,14 +1021,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-11-06" aria-label="Copy the 2026-11-06 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-10-30</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-10-30</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -1044,14 +1093,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-10-30" aria-label="Copy the 2026-10-30 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-10-23</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-10-23</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -1113,14 +1165,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-10-23" aria-label="Copy the 2026-10-23 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-10-16</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-10-16</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -1187,14 +1242,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-10-16" aria-label="Copy the 2026-10-16 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-10-09</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-10-09</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -1261,14 +1319,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-10-09" aria-label="Copy the 2026-10-09 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-10-02</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-10-02</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -1325,14 +1386,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-10-02" aria-label="Copy the 2026-10-02 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-09-25</span>
-            <span>AI for Early Cancer Digest</span>
-          </summary>
-          <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-09-25</span>
+              <span>AI for Early Cancer Digest</span>
+            </summary>
+            <div class="draft-body"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f5f1ec; font-family: Verdana, Geneva, sans-serif; color: #292537;">
 <tr><td align="center" style="padding: 24px 12px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width: 100%; max-width: 620px; background: #ffffff; border-top: 6px solid #7b4d89;">
 <tr><td style="padding: 28px 34px 14px;">
@@ -1399,14 +1463,17 @@
 </table>
 </td></tr>
 </table></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-09-25" aria-label="Copy the 2026-09-25 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-09-18</span>
-            <span>AI for Early Cancer Digest - 2026-09-18</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-09-18</span>
+              <span>AI for Early Cancer Digest - 2026-09-18</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-09-18</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 7 days · Funding and jobs cover the past 30 days</p>
 
@@ -1460,14 +1527,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints, Crossref - CVPR Proceedings, Crossref - MICCAI Proceedings, Crossref - MIDL Proceedings, Crossref - ML4H Proceedings, Crossref - NeurIPS Proceedings, Crossref - ICLR Proceedings, Crossref - ISBI Proceedings | Funding: Cancer Research UK News, UKRI Opportunities, NIH Cancer Funding Opportunities (Grants.gov), ACED Manchester Funding Opportunities, Cambridge ACED Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-09-18" aria-label="Copy the 2026-09-18 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-09-11</span>
-            <span>AI for Early Cancer Digest - 2026-09-11</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-09-11</span>
+              <span>AI for Early Cancer Digest - 2026-09-11</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-09-11</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 7 days · Funding and jobs cover the past 30 days</p>
 
@@ -1501,14 +1571,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities, ACED Manchester Funding Opportunities, Cambridge ACED Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-09-11" aria-label="Copy the 2026-09-11 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-09-04</span>
-            <span>AI for Early Cancer Digest - 2026-09-04</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-09-04</span>
+              <span>AI for Early Cancer Digest - 2026-09-04</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-09-04</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 7 days · Funding and jobs cover the past 30 days</p>
 
@@ -1532,14 +1605,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities, ACED Manchester Funding Opportunities, Cambridge ACED Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-09-04" aria-label="Copy the 2026-09-04 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-08-28</span>
-            <span>AI for Early Cancer Digest - 2026-08-28</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-08-28</span>
+              <span>AI for Early Cancer Digest - 2026-08-28</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-08-28</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 7 days · Funding and jobs cover the past 30 days</p>
 
@@ -1565,14 +1641,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities, ACED Manchester Funding Opportunities, Cambridge ACED Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-08-28" aria-label="Copy the 2026-08-28 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-08-21</span>
-            <span>AI for Early Cancer Digest - 2026-08-21</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-08-21</span>
+              <span>AI for Early Cancer Digest - 2026-08-21</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-08-21</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 21 days · Funding and jobs cover the past 30 days</p>
 
@@ -1605,14 +1684,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-08-21" aria-label="Copy the 2026-08-21 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-07-31</span>
-            <span>AI for Early Cancer Digest - 2026-07-31</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-07-31</span>
+              <span>AI for Early Cancer Digest - 2026-07-31</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-07-31</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 14 days · Funding and jobs cover the past 30 days</p>
 
@@ -1648,14 +1730,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-07-31" aria-label="Copy the 2026-07-31 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-07-30</span>
-            <span>AI for Early Cancer Digest - 2026-07-30</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-07-30</span>
+              <span>AI for Early Cancer Digest - 2026-07-30</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-07-30</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 14 days · Funding and jobs cover the past 30 days</p>
 
@@ -1691,14 +1776,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-07-30" aria-label="Copy the 2026-07-30 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-07-14</span>
-            <span>AI for Early Cancer Digest - 2026-07-14</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-07-14</span>
+              <span>AI for Early Cancer Digest - 2026-07-14</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-07-14</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 14 days · Funding and jobs cover the past 30 days</p>
 
@@ -1736,14 +1824,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-07-14" aria-label="Copy the 2026-07-14 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-07-10</span>
-            <span>AI for Early Cancer Digest - 2026-07-10</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-07-10</span>
+              <span>AI for Early Cancer Digest - 2026-07-10</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-07-10</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 14 days · Funding and jobs cover the past 30 days</p>
 
@@ -1776,14 +1867,17 @@
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p>
 <p style="color: #5b6470; font-size: 12px; margin-top: 18px;"><em>Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, medRxiv - Oncology AI Preprints | Funding: Cancer Research UK News, UKRI Opportunities, NIH Funding Opportunities | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, Manual Jobs Watchlist</em></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-07-10" aria-label="Copy the 2026-07-10 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-06-24</span>
-            <span>AI for Early Cancer Digest - 2026-06-24</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-06-24</span>
+              <span>AI for Early Cancer Digest - 2026-06-24</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470; margin: 0 0 8px;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1 style="margin: 0 0 8px;">AI for Early Cancer Digest - 2026-06-24</h1>
 <p style="color: #5b6470; margin: 0 0 24px;">Draft for review · Papers cover the past 7 days · Funding and jobs cover the past 30 days</p>
 
@@ -1831,14 +1925,17 @@
 </div>
 
 <p style="color: #a33d2f; margin-top: 28px;">Reply this email for any feedback!</p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-06-24" aria-label="Copy the 2026-06-24 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-06-23</span>
-            <span>AI for Early Cancer Digest - 2026-06-23</span>
-          </summary>
-          <div class="draft-body"><p style="color: #5b6470;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-06-23</span>
+              <span>AI for Early Cancer Digest - 2026-06-23</span>
+            </summary>
+            <div class="draft-body"><p style="color: #5b6470;">Selected updates on AI for early cancer detection, screening, funding, and jobs.</p>
 <h1>AI for Early Cancer Digest - 2026-06-23</h1>
 <p><strong>Subject:</strong> AI for Early Cancer Digest | 2026-06-23</p>
 <p><strong>Editor note:</strong> Draft for review. This issue covers papers from the past 7 days, plus funding and jobs from the past 30 days.</p>
@@ -1885,14 +1982,17 @@
 </article>
 
 <p style="color: #a33d2f;"><strong>Reply this email for any feedback!</strong></p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-06-23" aria-label="Copy the 2026-06-23 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-04-27</span>
-            <span>AI for Early Cancer Digest - 2026-04-27</span>
-          </summary>
-          <div class="draft-body"><h2>AI for Early Cancer Digest - 2026-04-27</h2>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-04-27</span>
+              <span>AI for Early Cancer Digest - 2026-04-27</span>
+            </summary>
+            <div class="draft-body"><h2>AI for Early Cancer Digest - 2026-04-27</h2>
 <p><strong>Subject:</strong> AI for Early Cancer Digest | 2026-04-27</p>
 <p>Intro:</p>
 <p>A short editor note goes here.</p>
@@ -1916,14 +2016,17 @@
 <p>_No shortlisted items yet._</p>
 <h3>Jobs</h3>
 <p>_No shortlisted items yet._</p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-04-27" aria-label="Copy the 2026-04-27 digest" hidden>Copy</button>
+        </article>
 
-        <details class="draft-card" >
-          <summary>
-            <span>2026-04-16</span>
-            <span>AI for Early Cancer Digest - 2026-04-16</span>
-          </summary>
-          <div class="draft-body"><h2>AI for Early Cancer Digest - 2026-04-16</h2>
+        <article class="draft-entry">
+          <details class="draft-card" >
+            <summary>
+              <span>2026-04-16</span>
+              <span>AI for Early Cancer Digest - 2026-04-16</span>
+            </summary>
+            <div class="draft-body"><h2>AI for Early Cancer Digest - 2026-04-16</h2>
 <p><strong>Subject:</strong> AI for Early Cancer Digest | 2026-04-16</p>
 <p>Intro:</p>
 <p>A short editor note goes here.</p>
@@ -1942,9 +2045,62 @@
 <p>_No shortlisted items yet._</p>
 <h3>Jobs</h3>
 <p>_No shortlisted items yet._</p></div>
-        </details>
+          </details>
+          <button type="button" class="copy-issue" data-issue="2026-04-16" aria-label="Copy the 2026-04-16 digest" hidden>Copy</button>
+        </article>
         </div>
-    </section>
+    </details>
   </div>
+
+  <script>
+    function digestPlainText(body) {
+      const preview = body.cloneNode(true);
+      preview.className = 'copy-text-preview';
+      preview.setAttribute('aria-hidden', 'true');
+      for (const link of preview.querySelectorAll('a[href]')) {
+        if (/^(HTML|View opportunity|View role)$/i.test(link.textContent.trim())) {
+          link.textContent = link.href;
+        }
+      }
+      document.body.append(preview);
+      try {
+        return preview.innerText.trim();
+      } finally {
+        preview.remove();
+      }
+    }
+
+    const copyStatus = document.querySelector('#archive-copy-status');
+    for (const button of document.querySelectorAll('.copy-issue')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const body = button.closest('.draft-entry').querySelector('.draft-body');
+        const issue = button.dataset.issue;
+        copyStatus.textContent = '';
+        try {
+          const plain = digestPlainText(body);
+          let richCopied = false;
+          if (navigator.clipboard?.write && typeof ClipboardItem === 'function') {
+            try {
+              await navigator.clipboard.write([new ClipboardItem({
+                'text/html': new Blob([body.innerHTML], {type: 'text/html'}),
+                'text/plain': new Blob([plain], {type: 'text/plain'}),
+              })]);
+              richCopied = true;
+            } catch {
+              // A browser may allow plain text while blocking rich clipboard writes.
+            }
+          }
+          if (!richCopied) await navigator.clipboard.writeText(plain);
+          button.textContent = 'Copied';
+          copyStatus.textContent = `${issue} digest copied${richCopied ? '' : ' as plain text'}.`;
+        } catch {
+          button.textContent = 'Copy failed';
+          copyStatus.textContent = `Could not copy the ${issue} digest. Expand it and select the text to copy manually.`;
+        }
+      });
+    }
+  </script>
+
 </body>
 </html>

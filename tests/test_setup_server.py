@@ -12,6 +12,23 @@ from digest.site import _build_archive_page, _build_config_editor, build_local_s
 
 
 class SetupSettingsTests(unittest.TestCase):
+    def test_archive_and_each_issue_can_be_toggled_and_copied_independently(self):
+        drafts = [
+            {"date": "2026-12-11", "title": "Latest issue", "html": "<p>Latest body</p>"},
+            {"date": "2026-12-04", "title": "Earlier issue", "html": "<p>Earlier body</p>"},
+        ]
+        archive = _build_archive_page(drafts, [], [], "now", load_settings(None), [])
+        self.assertIn('<details class="panel info-panel digest-archive" open>', archive)
+        self.assertIn('<summary><h2>Digest Archive</h2></summary>', archive)
+        cards = archive.split('<article class="draft-entry">')[1:]
+        self.assertEqual(len(cards), 2)
+        self.assertIn('<details class="draft-card" open>', cards[0])
+        self.assertNotIn('<details class="draft-card" open>', cards[1])
+        for draft, card in zip(drafts, cards):
+            details, button = card.split("</details>", 1)
+            self.assertIn(draft["html"], details)
+            self.assertIn(f'aria-label="Copy the {draft["date"]} digest"', button)
+
     def test_public_archive_and_local_setup_are_separate(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

@@ -733,6 +733,7 @@ def _shared_styles() -> str:
       gap: 14px;
       margin-top: 12px;
     }
+    .draft-entry { position: relative; min-width: 0; }
     .draft-card {
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -749,6 +750,34 @@ def _shared_styles() -> str:
       font-weight: 700;
     }
     .draft-card summary::-webkit-details-marker { display: none; }
+    .draft-entry > .draft-card > summary {
+      min-height: 52px;
+      padding-inline-end: 108px;
+      overflow-wrap: anywhere;
+    }
+    .draft-entry > .draft-card > summary span:first-child { white-space: nowrap; }
+    .copy-issue {
+      position: absolute;
+      inset-block-start: 4px;
+      inset-inline-end: 10px;
+      width: 88px;
+      min-height: 44px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--accent);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .copy-issue:hover { background: var(--accent-soft); }
+    .copy-issue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .copy-text-preview { position: fixed; left: -10000px; width: 680px; opacity: 0; pointer-events: none; }
+    @media (max-width: 600px) {
+      .draft-entry > .draft-card > summary { flex-direction: column; gap: 4px; }
+    }
     .draft-body {
       border-top: 1px solid var(--line);
       padding: 18px 16px 8px;
@@ -916,6 +945,59 @@ def _nav(active: str) -> str:
     """
 
 
+_ARCHIVE_COPY_SCRIPT = """
+  <script>
+    function digestPlainText(body) {
+      const preview = body.cloneNode(true);
+      preview.className = 'copy-text-preview';
+      preview.setAttribute('aria-hidden', 'true');
+      for (const link of preview.querySelectorAll('a[href]')) {
+        if (/^(HTML|View opportunity|View role)$/i.test(link.textContent.trim())) {
+          link.textContent = link.href;
+        }
+      }
+      document.body.append(preview);
+      try {
+        return preview.innerText.trim();
+      } finally {
+        preview.remove();
+      }
+    }
+
+    const copyStatus = document.querySelector('#archive-copy-status');
+    for (const button of document.querySelectorAll('.copy-issue')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const body = button.closest('.draft-entry').querySelector('.draft-body');
+        const issue = button.dataset.issue;
+        copyStatus.textContent = '';
+        try {
+          const plain = digestPlainText(body);
+          let richCopied = false;
+          if (navigator.clipboard?.write && typeof ClipboardItem === 'function') {
+            try {
+              await navigator.clipboard.write([new ClipboardItem({
+                'text/html': new Blob([body.innerHTML], {type: 'text/html'}),
+                'text/plain': new Blob([plain], {type: 'text/plain'}),
+              })]);
+              richCopied = true;
+            } catch {
+              // A browser may allow plain text while blocking rich clipboard writes.
+            }
+          }
+          if (!richCopied) await navigator.clipboard.writeText(plain);
+          button.textContent = 'Copied';
+          copyStatus.textContent = `${issue} digest copied${richCopied ? '' : ' as plain text'}.`;
+        } catch {
+          button.textContent = 'Copy failed';
+          copyStatus.textContent = `Could not copy the ${issue} digest. Expand it and select the text to copy manually.`;
+        }
+      });
+    }
+  </script>
+"""
+
+
 def _build_archive_page(
     drafts: list[dict[str, str]],
     by_category,
@@ -1001,13 +1083,16 @@ def _build_archive_page(
     )
     drafts_html = "".join(
         f"""
-        <details class="draft-card" {"open" if index == 0 else ""}>
-          <summary>
-            <span>{escape(draft["date"])}</span>
-            <span>{escape(draft["title"])}</span>
-          </summary>
-          <div class="draft-body">{draft["html"]}</div>
-        </details>
+        <article class="draft-entry">
+          <details class="draft-card" {"open" if index == 0 else ""}>
+            <summary>
+              <span>{escape(draft["date"])}</span>
+              <span>{escape(draft["title"])}</span>
+            </summary>
+            <div class="draft-body">{draft["html"]}</div>
+          </details>
+          <button type="button" class="copy-issue" data-issue="{escape(draft["date"])}" aria-label="Copy the {escape(draft["date"])} digest" hidden>Copy</button>
+        </article>
         """
         for index, draft in enumerate(drafts)
     ) or "<p class='muted'>No drafts yet.</p>"
@@ -1060,12 +1145,14 @@ def _build_archive_page(
       {job_source_html}
     </details>
 
-    <section class="panel">
-      <h2>Digest Archive</h2>
-      <p class="muted">Newest draft first. The most recent issue opens by default.</p>
+    <details class="panel info-panel digest-archive" open>
+      <summary><h2>Digest Archive</h2></summary>
+      <p class="muted">Newest draft first. Use Copy for any issue, or expand it to select the text manually.</p>
+      <p id="archive-copy-status" class="copy-status" role="status"></p>
       <div class="draft-list">{drafts_html}</div>
-    </section>
+    </details>
   </div>
+{_ARCHIVE_COPY_SCRIPT}
 </body>
 </html>
 """
