@@ -81,8 +81,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "review": "Codex reads each candidate title and abstract, marks it reviewed or rejected, then generates the digest from reviewed items only.",
     },
     "distribution": {
-        "sender_email": "zg323@cam.ac.uk",
-        "recipient_emails": ["zg323@cam.ac.uk"],
+        "sender_email": "",
+        "recipient_emails": [],
         "email_subject": "AI for Early Cancer Digest | {date}",
     },
     "email_template": deepcopy(DEFAULT_EMAIL_TEMPLATE),

@@ -147,7 +147,7 @@ def main() -> int:
         return 0
 
     if args.command == "build-site":
-        path = build_site(args.db, args.drafts_dir, args.site_dir, args.settings, args.sources)
+        path = build_site(args.drafts_dir, args.site_dir, args.settings, args.sources)
         print(path)
         return 0
 
@@ -166,7 +166,7 @@ def main() -> int:
             lookback_config(args, settings),
             min_score_config(args, settings),
         )
-        site_path = build_site(args.db, args.drafts_dir, args.site_dir, args.settings, args.sources)
+        site_path = build_site(args.drafts_dir, args.site_dir, args.settings, args.sources)
         print("Ingest:")
         for source_name, count in stats.items():
             print(f"  {source_name}: {count} items processed")

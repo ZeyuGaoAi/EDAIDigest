@@ -1,6 +1,13 @@
 __pycache__/
 *.pyc
 data/digest.db
+/data/settings.json
+/.local-site/
+/docs/setup.html
+/docs/items.html
+/docs/settings.json
+/docs/sources.json
+/docs/organizer-alignment-draft.md
 .DS_Store
 digest/__pycache__/
 review_queue.md

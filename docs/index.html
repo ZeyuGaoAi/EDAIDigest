@@ -43,6 +43,11 @@
       margin-top: 22px;
       padding: 22px;
     }
+    .info-panel > summary { cursor: pointer; }
+    .info-panel > summary h2 {
+      display: inline;
+      margin: 0;
+    }
     .eyebrow {
       display: inline-block;
       margin-bottom: 12px;
@@ -169,10 +174,13 @@
     }
     .source-list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 10px;
       margin-top: 14px;
     }
     .source-item {
+      min-width: 0;
+      overflow-wrap: anywhere;
       padding: 14px 16px;
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -282,24 +290,12 @@
       <h1>Daily Digest Archive</h1>
       <p class="muted">A lightweight backup of generated AI for early cancer digest drafts. The most recent issue opens by default.</p>
 
-    <nav class="nav">
-      <a class="active" href="./index.html">Daily Digest Archive</a>
-      <a class="" href="./setup.html">Setup</a>
-      <a class="" href="./items.html">Historical Item Database</a>
-    </nav>
-
-      <div class="hero-links">
-        <a class="hero-link primary" href="./setup.html">Open Setup</a>
-        <a class="hero-link primary" href="./items.html">Browse Historical Database</a>
-      </div>
-      <div class="stats"><div class="stat"><span class="stat-label">Funding</span><span class="stat-value">454</span></div><div class="stat"><span class="stat-label">Job</span><span class="stat-value">524</span></div><div class="stat"><span class="stat-label">Paper</span><span class="stat-value">1556</span></div></div>
-      <div class="status-row"><span class="chip">drafted: 106</span><span class="chip">expired: 384</span><span class="chip">new: 1814</span><span class="chip">rejected: 220</span><span class="chip">reviewed: 10</span></div>
-      <p class="muted">Last generated: 2026-12-11 09:50 UTC</p>
+      <p class="muted">Last generated: 2026-12-11 11:46 UTC</p>
     </section>
 
-    <section class="panel">
-      <h2>Scope Definition</h2>
-      <p class="muted">The current setup keeps three item types and a deliberately short review workflow.</p>
+    <details class="panel info-panel">
+      <summary><h2>Scope Definition</h2></summary>
+      <p class="muted">What the digest covers across papers, funding, and jobs.</p>
 
       <div class="source-list">
         <div class="source-item">
@@ -316,10 +312,10 @@
         </div>
       </div>
 
-    </section>
+    </details>
 
-    <section class="panel">
-      <h2>Update Cadence</h2>
+    <details class="panel info-panel">
+      <summary><h2>Update Cadence</h2></summary>
       <p class="muted">Papers are reviewed on a weekly window; funding and jobs stay broader and slower.</p>
 
       <div class="source-list">
@@ -335,151 +331,148 @@
           <strong>Jobs</strong>
           Search window: past 30 days. Intended update rhythm: monthly.
         </div>
-        <div class="source-item">
-          <strong>Workflow</strong>
-          Manual trigger while the scope is still being refined. AI drafts the digest; a human reviews before anything is sent.
-        </div>
+
       </div>
 
-    </section>
+    </details>
 
-    <section class="panel">
-      <h2>Paper Sources</h2>
+    <details class="panel info-panel">
+      <summary><h2>Paper Sources</h2></summary>
       <p class="muted">Current paper monitoring combines preprint servers, published-paper databases, and a targeted top-journal watchlist.</p>
       <div class="source-list">
             <div class="source-item">
               <strong>arXiv - AI/ML Early Cancer Preprints</strong>
-              RSS/feed source: https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI%20OR%20cat%3Acs.LG%20OR%20cat%3Acs.CV%20OR%20cat%3Astat.ML%29%20AND%20all%3A%28cancer%20OR%20oncology%20OR%20tumour%20OR%20tumor%29%20AND%20all%3A%28%22early%20detection%22%20OR%20screening%20OR%20%22early%20diagnosis%22%20OR%20%22risk%20stratification%22%29&amp;start=0&amp;max_results=100&amp;sortBy=submittedDate&amp;sortOrder=descending. Digest priority 2.
+
             </div>
 
             <div class="source-item">
               <strong>PubMed - Early Cancer AI</strong>
-              PubMed query, retmax 100. Searches the last 7 publication days. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>PubMed - Selected High-Impact Journals</strong>
-              PubMed query, retmax 500. Uses journal issue publication dates. Searches the last 45 issue days. Digest priority 0.
+
             </div>
 
             <div class="source-item">
               <strong>Nature Portfolio - Publisher Journals</strong>
-              Discovers Nature Portfolio journals from the publisher&#x27;s A-Z directory and reads their official RSS or article listings for the past 7 days. Digest priority 0.
+
             </div>
 
             <div class="source-item">
               <strong>medRxiv - Oncology AI Preprints</strong>
-              medrxiv API, recent 30 days. Digest priority 2.
+
             </div>
 
             <div class="source-item">
               <strong>Crossref - CVPR Proceedings</strong>
-              RSS/feed source: configured URL. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>Crossref - MICCAI Proceedings</strong>
-              RSS/feed source: configured URL. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>Crossref - MIDL Proceedings</strong>
-              RSS/feed source: configured URL. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>Crossref - ML4H Proceedings</strong>
-              RSS/feed source: configured URL. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>Crossref - NeurIPS Proceedings</strong>
-              RSS/feed source: configured URL. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>Crossref - ICLR Proceedings</strong>
-              RSS/feed source: configured URL. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>Crossref - ISBI Proceedings</strong>
-              RSS/feed source: configured URL. Digest priority 1.
-            </div>
-            </div>
-    </section>
 
-    <section class="panel">
-      <h2>Funding Sources</h2>
+            </div>
+            </div>
+    </details>
+
+    <details class="panel info-panel">
+      <summary><h2>Funding Sources</h2></summary>
       <p class="muted">Funding opportunities currently come from official grant feeds and researcher-facing funding announcements.</p>
       <div class="source-list">
             <div class="source-item">
               <strong>Cancer Research UK News</strong>
-              RSS/feed source: https://news.cancerresearchuk.org/feed/.
+
             </div>
 
             <div class="source-item">
               <strong>UKRI Opportunities</strong>
-              RSS/feed source: https://www.ukri.org/opportunity/feed/.
+
             </div>
 
             <div class="source-item">
               <strong>EU Funding &amp; Tenders - Open Cancer and Screening Calls</strong>
-              EU Funding &amp; Tenders open grant topics: cancer, screening, early detection. Expired deadlines are excluded. Digest priority 1.
+
             </div>
 
             <div class="source-item">
               <strong>KWF Dutch Cancer Society - Open Funding Calls</strong>
-              Tracks only the open-for-application call sections at: https://www.kwf.nl/en/forresearchers/funding. Digest priority 2.
+
             </div>
 
             <div class="source-item">
               <strong>NIH Cancer Funding Opportunities (Grants.gov)</strong>
-              RSS/feed source: configured URL.
+
             </div>
 
             <div class="source-item">
               <strong>ACED Manchester Funding Opportunities</strong>
-              Monitors the page itself as one opportunity: https://www.crukcentre.manchester.ac.uk/aced/funding-opportunities/. Digest priority 0.
+
             </div>
 
             <div class="source-item">
               <strong>Cambridge ACED Funding Opportunities</strong>
-              Extracts matching opportunity sections from: https://www.earlycancer.cam.ac.uk/aced-cambridge/aced-funding. Digest priority 1.
-            </div>
-            </div>
-    </section>
 
-    <section class="panel">
-      <h2>Job Sources</h2>
+            </div>
+            </div>
+    </details>
+
+    <details class="panel info-panel">
+      <summary><h2>Job Sources</h2></summary>
       <p class="muted">Job opportunities combine official institutional pages, targeted academic search pages, and a small manual watchlist.</p>
       <div class="source-list">
             <div class="source-item">
               <strong>University of Cambridge Research Jobs</strong>
-              HTML link scraper: https://www.cam.ac.uk/jobs/term/research.
+
             </div>
 
             <div class="source-item">
               <strong>jobs.ac.uk - Cancer AI Jobs</strong>
-              HTML link scraper: https://www.jobs.ac.uk/search/?keywords=cancer+artificial+intelligence. Follows item pages for relevance scoring.
+
             </div>
 
             <div class="source-item">
               <strong>AcademicTransfer - Netherlands Cancer Research Jobs</strong>
-              HTML link scraper: https://www.academictransfer.com/en/jobs/?q=cancer. Follows item pages for relevance scoring.
+
             </div>
 
             <div class="source-item">
               <strong>DKFZ - German Cancer Research Center Jobs</strong>
-              HTML link scraper: https://jobs.dkfz.de/en/jobs. Follows item pages for relevance scoring.
+
             </div>
 
             <div class="source-item">
               <strong>Manual Jobs Watchlist</strong>
-              Manual file: manual_jobs.json.
+
             </div>
             </div>
-    </section>
+    </details>
 
     <section class="panel">
       <h2>Digest Archive</h2>

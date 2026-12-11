@@ -8,11 +8,15 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from digest.config import DB_PATH, DRAFTS_DIR, REVIEW_QUEUE_PATH, SETTINGS_PATH, SITE_DIR, SOURCES_PATH
+from digest.config import DB_PATH, DRAFTS_DIR, LOCAL_SITE_DIR, REVIEW_QUEUE_PATH, SETTINGS_PATH, SOURCES_PATH
 from digest.drafts import export_review_queue, generate_template_draft
 from digest.fetch import ingest
 from digest.settings import load_settings, lookback_days_from_settings, max_items_from_settings, min_scores_from_settings
-from digest.site import build_site
+from digest.site import build_local_site
+
+
+def _refresh_local_site() -> Path:
+    return build_local_site(DB_PATH, DRAFTS_DIR, LOCAL_SITE_DIR, SETTINGS_PATH, SOURCES_PATH)
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -62,7 +66,7 @@ def _collect_candidates() -> dict[str, Any]:
     min_scores = min_scores_from_settings(settings)
     stats, errors = ingest(DB_PATH, SOURCES_PATH)
     review_path = export_review_queue(DB_PATH, REVIEW_QUEUE_PATH, lookback_days, min_scores)
-    site_path = build_site(DB_PATH, DRAFTS_DIR, SITE_DIR, SETTINGS_PATH, SOURCES_PATH)
+    site_path = _refresh_local_site()
     return {
         "review_queue": str(review_path),
         "site": str(site_path),
@@ -84,7 +88,7 @@ def _generate_reviewed_digest() -> dict[str, Any]:
         SOURCES_PATH,
         settings.get("email_copy"),
     )
-    site_path = build_site(DB_PATH, DRAFTS_DIR, SITE_DIR, SETTINGS_PATH, SOURCES_PATH)
+    site_path = _refresh_local_site()
     return {
         "draft": str(draft_path),
         "site": str(site_path),
@@ -172,7 +176,7 @@ def _mailto_for_latest_draft(settings: dict[str, Any]) -> str:
 
 class SetupRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, directory=str(SITE_DIR), **kwargs)
+        super().__init__(*args, directory=str(LOCAL_SITE_DIR), **kwargs)
 
     def _send_json(self, status: HTTPStatus, payload: dict[str, Any]) -> None:
         body = json.dumps(payload).encode("utf-8")
@@ -192,7 +196,7 @@ class SetupRequestHandler(SimpleHTTPRequestHandler):
             if self.path == "/api/settings":
                 payload = self._read_json_body()
                 settings = _save_settings_payload(payload)
-                build_site(DB_PATH, DRAFTS_DIR, SITE_DIR, SETTINGS_PATH, SOURCES_PATH)
+                _refresh_local_site()
                 self._send_json(
                     HTTPStatus.OK,
                     {"message": "Saved to data/settings.json and rebuilt the setup page.", "settings": settings},
@@ -202,7 +206,7 @@ class SetupRequestHandler(SimpleHTTPRequestHandler):
             if self.path == "/api/sources":
                 payload = self._read_json_body()
                 _save_sources_payload(payload)
-                build_site(DB_PATH, DRAFTS_DIR, SITE_DIR, SETTINGS_PATH, SOURCES_PATH)
+                _refresh_local_site()
                 self._send_json(
                     HTTPStatus.OK,
                     {"message": "Saved to data/sources.json and rebuilt the setup page."},
@@ -247,7 +251,7 @@ class SetupRequestHandler(SimpleHTTPRequestHandler):
                 payload = self._read_json_body()
                 if isinstance(payload, dict) and "settings" in payload:
                     _save_settings_payload(payload["settings"])
-                    build_site(DB_PATH, DRAFTS_DIR, SITE_DIR, SETTINGS_PATH, SOURCES_PATH)
+                    _refresh_local_site()
                 draft_path, html, text = _latest_html_and_text_draft()
                 self._send_json(
                     HTTPStatus.OK,
@@ -264,7 +268,7 @@ class SetupRequestHandler(SimpleHTTPRequestHandler):
                 settings = load_settings(SETTINGS_PATH)
                 if isinstance(payload, dict) and "settings" in payload:
                     settings = _save_settings_payload(payload["settings"])
-                    build_site(DB_PATH, DRAFTS_DIR, SITE_DIR, SETTINGS_PATH, SOURCES_PATH)
+                    _refresh_local_site()
                 mailto = _mailto_for_latest_draft(settings)
                 sender = settings.get("distribution", {}).get("sender_email", "your default mail account")
                 self._send_json(
@@ -282,7 +286,10 @@ class SetupRequestHandler(SimpleHTTPRequestHandler):
 
 
 def serve_setup(host: str = "127.0.0.1", port: int = 8765) -> None:
-    server = ThreadingHTTPServer((host, port), SetupRequestHandler)
-    print(f"Serving setup editor at http://{host}:{port}/")
-    print("Press Ctrl-C to stop.")
-    server.serve_forever()
+    if host not in {"127.0.0.1", "localhost"}:
+        raise ValueError("Setup must listen only on the local computer")
+    with ThreadingHTTPServer((host, port), SetupRequestHandler) as server:
+        _refresh_local_site()
+        print(f"Serving setup editor at http://{host}:{port}/setup.html")
+        print("Press Ctrl-C to stop.")
+        server.serve_forever()

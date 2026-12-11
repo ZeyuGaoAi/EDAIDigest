@@ -33,7 +33,6 @@ This repo deliberately avoids direct API calls to OpenAI. The automation uses Co
 - [data/sources.json](/Users/gao05/Documents/Playground/ai-early-cancer-digest/data/sources.json)
 - [drafts](/Users/gao05/Documents/Playground/ai-early-cancer-digest/drafts)
 - [docs/index.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/index.html)
-- [docs/items.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/items.html)
 
 ## Local commands
 
@@ -89,7 +88,7 @@ The digest automation should:
 1. Run `python3 -m digest.cli run-digest` to collect keyword-filtered candidates and write [review_queue.md](/Users/gao05/Documents/Playground/ai-early-cancer-digest/review_queue.md).
 2. Codex reads each candidate's title, abstract, or job description, then marks it `reviewed` or `rejected`.
 3. Generate `drafts/YYYY-MM-DD.html` and `drafts/YYYY-MM-DD.txt`: reviewed papers appear once, while reviewed or previously drafted Funding and Jobs remain eligible during their configured windows.
-4. Refresh the public archive in [docs/index.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/index.html) and the historical database in [docs/items.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/items.html).
+4. Refresh the public archive in [docs/index.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/index.html). The historical database is available only through local Setup.
 5. Keep factual statements tied to the linked sources, and do not send anything automatically.
 
 ### Weekly catch-up automation
@@ -123,13 +122,15 @@ The one thing that must be updated after a move is the Codex automation `cwd`. O
 
 ## Publishing on GitHub Pages
 
-The generated public pages live at [docs/index.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/index.html) for the digest archive and [docs/items.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/items.html) for the historical item database. This is designed for GitHub Pages using the `main` branch and the `/docs` folder, which avoids requiring a workflow token scope.
+The public digest archive lives at [docs/index.html](/Users/gao05/Documents/Playground/ai-early-cancer-digest/docs/index.html). Use the `main` branch and `/docs` folder for GitHub Pages. Share the [archive](https://zeyugaoai.github.io/EDAIDigest/) for reading or the `drafts` folder for plain-text copies.
+
+To edit settings or prepare email, run `python3 -m digest.cli serve-setup` and open [local Setup](http://127.0.0.1:8765/setup.html). The editable settings are stored in the ignored `data/settings.json`; newly installed copies have no addresses preconfigured. Setup serves generated files from `.local-site/` and does not rebuild the public archive.
 
 Typical flow:
 
 ```bash
 python3 -m digest.cli run-digest
-git add .
+git add -- docs/index.html drafts/
 git commit -m "Update digest and site"
 git push origin main
 ```

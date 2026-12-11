@@ -93,7 +93,7 @@ def _source_detail(source: dict) -> str:
     return detail
 
 
-def _sources_html(sources: list[dict], category: str) -> str:
+def _sources_html(sources: list[dict], category: str, *, show_details: bool) -> str:
     rows = []
     for source in sources:
         if source.get("category") != category:
@@ -102,7 +102,7 @@ def _sources_html(sources: list[dict], category: str) -> str:
             f"""
             <div class="source-item">
               <strong>{escape(source.get("name", "Unnamed source"))}</strong>
-              {escape(_source_detail(source))}
+              {escape(_source_detail(source)) if show_details else ""}
             </div>
             """
         )
@@ -662,6 +662,11 @@ def _shared_styles() -> str:
       margin-top: 22px;
       padding: 22px;
     }
+    .info-panel > summary { cursor: pointer; }
+    .info-panel > summary h2 {
+      display: inline;
+      margin: 0;
+    }
     .eyebrow {
       display: inline-block;
       margin-bottom: 12px;
@@ -788,10 +793,13 @@ def _shared_styles() -> str:
     }
     .source-list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 10px;
       margin-top: 14px;
     }
     .source-item {
+      min-width: 0;
+      overflow-wrap: anywhere;
       padding: 14px 16px;
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -915,6 +923,8 @@ def _build_archive_page(
     generated_at: str,
     settings: dict,
     sources: list[dict],
+    *,
+    local: bool = False,
 ) -> str:
     stats_html = "".join(
         f'<div class="stat"><span class="stat-label">{escape(row["category"].title())}</span>'
@@ -924,12 +934,26 @@ def _build_archive_page(
     status_html = "".join(
         f'<span class="chip">{escape(row["status"])}: {row["count"]}</span>' for row in by_status
     )
-    paper_source_html = _sources_html(sources, "paper")
-    funding_source_html = _sources_html(sources, "funding")
-    job_source_html = _sources_html(sources, "job")
-    cadence = settings.get("cadence", {})
+    paper_source_html = _sources_html(sources, "paper", show_details=local)
+    funding_source_html = _sources_html(sources, "funding", show_details=local)
+    job_source_html = _sources_html(sources, "job", show_details=local)
     scope = settings.get("scope", {})
     workflow = settings.get("workflow", {})
+    workflow_card = f"""
+        <div class="source-item">
+          <strong>Workflow</strong>
+          {escape(workflow.get("trigger", ""))} {escape(workflow.get("review", ""))}
+        </div>
+    """ if local else ""
+    operator_controls = f"""
+      {_nav("archive")}
+      <div class="hero-links">
+        <a class="hero-link primary" href="./setup.html">Open Setup</a>
+        <a class="hero-link primary" href="./items.html">Browse Historical Database</a>
+      </div>
+      <div class="stats">{stats_html}</div>
+      <div class="status-row">{status_html}</div>
+    """ if local else ""
     workflow_html = """
       <div class="source-list">
         <div class="source-item">
@@ -964,10 +988,7 @@ def _build_archive_page(
           <strong>Jobs</strong>
           Search window: past {job_days} days. Intended update rhythm: {job_frequency}.
         </div>
-        <div class="source-item">
-          <strong>Workflow</strong>
-          {workflow_trigger} {workflow_review}
-        </div>
+        {workflow_card}
       </div>
     """.format(
         paper_days=escape(str(_settings_value(settings, ("cadence", "paper", "lookback_days"), 7))),
@@ -976,8 +997,7 @@ def _build_archive_page(
         funding_frequency=escape(str(_settings_value(settings, ("cadence", "funding", "frequency"), "monthly"))),
         job_days=escape(str(_settings_value(settings, ("cadence", "job", "lookback_days"), 30))),
         job_frequency=escape(str(_settings_value(settings, ("cadence", "job", "frequency"), "monthly"))),
-        workflow_trigger=escape(workflow.get("trigger", "")),
-        workflow_review=escape(workflow.get("review", "")),
+        workflow_card=workflow_card,
     )
     drafts_html = "".join(
         f"""
@@ -1006,45 +1026,39 @@ def _build_archive_page(
       <span class="eyebrow">Cambridge-initiated digest</span>
       <h1>Daily Digest Archive</h1>
       <p class="muted">A lightweight backup of generated AI for early cancer digest drafts. The most recent issue opens by default.</p>
-      {_nav("archive")}
-      <div class="hero-links">
-        <a class="hero-link primary" href="./setup.html">Open Setup</a>
-        <a class="hero-link primary" href="./items.html">Browse Historical Database</a>
-      </div>
-      <div class="stats">{stats_html}</div>
-      <div class="status-row">{status_html}</div>
+      {operator_controls}
       <p class="muted">Last generated: {generated_at}</p>
     </section>
 
-    <section class="panel">
-      <h2>Scope Definition</h2>
-      <p class="muted">The current setup keeps three item types and a deliberately short review workflow.</p>
+    <details class="panel info-panel">
+      <summary><h2>Scope Definition</h2></summary>
+      <p class="muted">What the digest covers across papers, funding, and jobs.</p>
       {workflow_html}
-    </section>
+    </details>
 
-    <section class="panel">
-      <h2>Update Cadence</h2>
+    <details class="panel info-panel">
+      <summary><h2>Update Cadence</h2></summary>
       <p class="muted">Papers are reviewed on a weekly window; funding and jobs stay broader and slower.</p>
       {cadence_html}
-    </section>
+    </details>
 
-    <section class="panel">
-      <h2>Paper Sources</h2>
+    <details class="panel info-panel">
+      <summary><h2>Paper Sources</h2></summary>
       <p class="muted">Current paper monitoring combines preprint servers, published-paper databases, and a targeted top-journal watchlist.</p>
       {paper_source_html}
-    </section>
+    </details>
 
-    <section class="panel">
-      <h2>Funding Sources</h2>
+    <details class="panel info-panel">
+      <summary><h2>Funding Sources</h2></summary>
       <p class="muted">Funding opportunities currently come from official grant feeds and researcher-facing funding announcements.</p>
       {funding_source_html}
-    </section>
+    </details>
 
-    <section class="panel">
-      <h2>Job Sources</h2>
+    <details class="panel info-panel">
+      <summary><h2>Job Sources</h2></summary>
       <p class="muted">Job opportunities combine official institutional pages, targeted academic search pages, and a small manual watchlist.</p>
       {job_source_html}
-    </section>
+    </details>
 
     <section class="panel">
       <h2>Digest Archive</h2>
@@ -1199,6 +1213,22 @@ def _build_items_page(items, generated_at: str) -> str:
 
 
 def build_site(
+    drafts_dir: Path,
+    site_dir: Path,
+    settings_path: Path,
+    sources_path: Path,
+) -> Path:
+    site_dir.mkdir(parents=True, exist_ok=True)
+    generated_at = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
+    index_path = site_dir / "index.html"
+    index_path.write_text(_clean_generated_html(_build_archive_page(
+        _load_drafts(drafts_dir), [], [], generated_at, load_settings(settings_path), _load_sources(sources_path)
+    )))
+    (site_dir / ".nojekyll").write_text("")
+    return index_path
+
+
+def build_local_site(
     db_path: Path,
     drafts_dir: Path,
     site_dir: Path,
@@ -1240,11 +1270,8 @@ def build_site(
 
     index_path = site_dir / "index.html"
     index_path.write_text(
-        _clean_generated_html(_build_archive_page(drafts, by_category, by_status, generated_at, settings, sources))
+        _clean_generated_html(_build_archive_page(drafts, by_category, by_status, generated_at, settings, sources, local=True))
     )
     (site_dir / "setup.html").write_text(_clean_generated_html(_build_setup_page(settings, sources, generated_at)))
     (site_dir / "items.html").write_text(_clean_generated_html(_build_items_page(items, generated_at)))
-    (site_dir / "settings.json").write_text(json.dumps(settings, indent=2) + "\n")
-    (site_dir / "sources.json").write_text(json.dumps(sources, indent=2) + "\n")
-    (site_dir / ".nojekyll").write_text("")
     return index_path
