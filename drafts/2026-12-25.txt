@@ -1,0 +1,87 @@
+AI for Early Cancer Digest | 2026-12-25
+
+Early detection briefing   /   2026-12-25
+
+AI for Early Cancer Digest
+
+Papers, funding calls and research jobs for the early detection & AI community, extracted from academic and research sources, with no sponsored or promotional content.
+
+This digest is based on an automated search supported by the ESAC Early Detection Working Group.
+
+🔬 Papers
+
+Published in the past 7 days
+
+Learning multi-view pyramidal representations via adaptive fusion and cascaded edge-aware attention for robust polyp segmentation
+
+↳ Scientific Reports  ·  DOI:10.1038/s41598-026-84250-3  ·  https://www.nature.com/articles/s41598-026-84250-3
+
+Serum metabolite ratios identify candidate metabolic signatures associated with pancreatic cancer
+
+↳ Scientific Reports  ·  DOI:10.1038/s41598-026-71612-0  ·  https://www.nature.com/articles/s41598-026-71612-0
+
+Changing Minds After AI: Direction of BI-RADS Revisions Following an Independent Mammographic Reading in a Consecutive Clinical Cohort.
+
+↳ Investigative Radiology  ·  DOI:10.1097/RLI.0000000000001328  ·  https://pubmed.ncbi.nlm.nih.gov/43239642/
+
+Particle Protein Corona-Enabled Deep Salivary Proteomics for Nasopharyngeal Carcinoma Diagnosis.
+
+↳ Advanced Science  ·  DOI:10.1002/advs.79244  ·  https://pubmed.ncbi.nlm.nih.gov/43218191/
+
+Deep learning prediction of lung cancer: effects of reconstruction kernel and radiological presentation of malignant nodules.
+
+↳ European Radiology Experimental  ·  DOI:10.1186/s41747-026-00845-5  ·  https://pubmed.ncbi.nlm.nih.gov/43216045/
+
+💡 Funding
+
+Opportunities from the past 30 days
+
+Attracta O'Regan Fellowship: early detection of ovarian cancer
+
+↳ Breakthrough Cancer Research  ·  Republic of Ireland host, 5-10 years post-PhD; expression of interest due 18 January 2027 at noon Irish time  ·  https://breakthroughcancerresearch.ie/funding-information/
+
+15th DKTK Joint Funding Call 2027: diagnostic innovations and molecular prevention
+
+↳ German Cancer Consortium (DKTK)  ·  Eligible DKTK applicants, at least two partner sites; short proposal due 25 January 2027 at 15:00 CET  ·  https://dktk.dkfz.de/en/research/joint-funding-projects/2027
+
+TRACE Open Call: cancer prevention, screening and care
+
+↳ TRACE  ·  Screening access in Portugal and Serbia; closes 26 January 2027 at 17:00 CET  ·  https://tracecancer.eu/trace-open-call/
+
+Proof of Concept 2027-1
+
+↳ KWF Dutch Cancer Society - Open Funding Calls  ·  For validated innovations from ongoing or recently completed KWF projects; closes 2 February 2027 at noon  ·  https://www.kwf.nl/en/forresearchers/funding/proofofconcept
+
+IS8 Life Sciences: UK First in Disease Accelerator Networks (UKFAN)
+
+↳ UKRI Opportunities  ·  UK networks with an industry partner, including diagnostics and AI validation; closes 25 February 2027  ·  https://www.ukri.org/opportunity/is8-life-sciences-uk-first-in-disease-accelerator-networks-ukfan/
+
+💼 Jobs
+
+Roles from the past 30 days
+
+Research Associate in Cancer Risk Modelling (Fixed Term)
+
+↳ University of Cambridge Research Jobs  ·  University of Cambridge, machine learning for risk-stratified screening; closes 1 February 2027  ·  https://www.cam.ac.uk/jobs/research-associate-in-cancer-risk-modelling-fixed-term-rs52128
+
+PhD position: Safe deployment of semi-autonomous AI in radiology
+
+↳ AcademicTransfer - Netherlands Cancer Research Jobs  ·  UMC Groningen, monitoring AI for prostate MRI; closes 6 January 2027  ·  https://www.academictransfer.com/en/jobs/365856/phd-position-safe-deployment-of-semi-autonomous-ai-in-radiology/
+
+Research Technician
+
+↳ Queen Mary University of London  ·  Barts Cancer Institute, urinary biomarkers for early liver cancer detection; closes 4 January 2027  ·  https://qmul-jobs.tal.net/vx/lang-en-GB/mobile-1/appcentre-1/brand-4/spa-1/candidate/so/pm/1/pl/3/opp/11731-Research-Technician/en-GB
+
+Postdoctoral Research Associate in Epidemiology
+
+↳ Queen Mary University of London  ·  Oesophageal cancer risk and targeted screening; closes 4 January 2027  ·  https://qmul-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/3/opp/11829-Postdoctoral-Research-Associate-in-Epidemiology/en-GB
+
+Research Fellow
+
+↳ jobs.ac.uk - Cancer AI Jobs  ·  University of Warwick, systematic reviews for breast screening; closes 14 January 2027  ·  https://www.jobs.ac.uk/job/DUA036/research-fellow
+
+Reply this email for any feedback!
+
+Coverage note: The Nature journal directory and EU Funding & Tenders search were unavailable. We checked Crossref, indexed publisher pages and EU call notices, but may have missed some items.
+
+Sources monitored: Papers: arXiv - AI/ML Early Cancer Preprints, PubMed - Early Cancer AI, PubMed - Selected High-Impact Journals, Nature Portfolio - Publisher Journals, medRxiv - Oncology AI Preprints, Crossref - CVPR Proceedings, Crossref - MICCAI Proceedings, Crossref - MIDL Proceedings, Crossref - ML4H Proceedings, Crossref - NeurIPS Proceedings, Crossref - ICLR Proceedings, Crossref - ISBI Proceedings | Funding: Cancer Research UK News, UKRI Opportunities, EU Funding & Tenders - Open Cancer and Screening Calls, KWF Dutch Cancer Society - Open Funding Calls, NIH Cancer Funding Opportunities (Grants.gov), ACED Manchester Funding Opportunities, Cambridge ACED Funding Opportunities, Breakthrough Cancer Research, German Cancer Consortium (DKTK), TRACE | Jobs: University of Cambridge Research Jobs, jobs.ac.uk - Cancer AI Jobs, AcademicTransfer - Netherlands Cancer Research Jobs, DKFZ - German Cancer Research Center Jobs, Manual Jobs Watchlist, Queen Mary University of London
